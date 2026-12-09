@@ -9401,11 +9401,13 @@ Gb.prototype = {
       c.Ti(a)
     };
     a.rl = function (a, b) {
+      try { if (keepUpdating) { var _m = match[match.length - 1]; (_m.msgs = _m.msgs || []).push({ tick: _m.gameTicks, t: String(b) }) } } catch (_e) { }
       var d = null != c.Rh && - 1 != b.indexOf(c.Rh);
       c.j.Qa.ba('' + a.w + ': ' + b, d ? 'highlight' : null);
       n.A.om.L() && d ? n.Na?.cd(n.Na.zk) : n.A.Hi.L() && n.Na?.cd(n.Na.Rj)
     };
     a.Vl = function (a, b, f, g) {
+      try { if (keepUpdating) { var _m = match[match.length - 1]; (_m.msgs = _m.msgs || []).push({ tick: _m.gameTicks, t: String(a) }) } } catch (_e) { }
       c.j.Qa.pp(a, b, f);
       if (n.A.Hi.L()) switch (g) {
         case 1:

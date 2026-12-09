@@ -104,7 +104,7 @@ const gtInfo=(()=>{let k='',v=null,ks=null,kf=null;return()=>{const S0=SUMS();if
 const VF=.4;
 const RAW=(o,g)=>{const C=(v,a,b)=>Math.max(a,Math.min(b,v)),N=k=>o[k]||0,gl=N('Goals'),son=N('Shots On Target'),sh=son+N('Shots Off Target'),pc=N('Passes Completed'),pw=Math.max(0,N('Pass Attempts')-pc);
 const core=(gl?gl*2.5-N('xG'):0)+N('Assists')*.7+N('Secondary Chain')*.25+(o.RES||0)*1
-+(g?(!(o.GS>0)?.5:0)-(N('GS')<=2?.85*N('GS'):1.7+.4*(N('GS')-2))+C(N('xG Prevented'),-2,2)+C(N('Saves')*.22,0,1.2):0)
++(g?(()=>{const rf=N('GK Ticks')>0?Math.max(1,N('GK Ticks')/25200):1,gs=N('GS')/rf;return(!(o.GS>0)?.5:0)-(gs<=2?.85*gs:1.7+.4*(gs-2))+C(N('xG Prevented')/rf,-2,2)+C(N('Saves')*.22/rf,0,1.2)})():0)
 +C(son*.2+sh*.1,0,.8)+C(N('Key Passes')*.05,0,.3);
 const vol=N('Tertiary Chain')*.05
 +C((pc-pw)*.01+N('Forward Passes Completed')*.01,-.5,.5)
